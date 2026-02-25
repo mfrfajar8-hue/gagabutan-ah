@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Awalnya Ada Hiasan ✨ by Fajar</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Raleway:wght@300;400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Raleway', sans-serif;
+            background: #0a0a0f;
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #e0e0e0;
+        }
+
+        /* Splash Screen - Dark Theme Elegan */
+        .splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, #1a1a2e, #0a0a0f);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: transform 1.2s cubic-bezier(0.87, 0, 0.13, 1);
+        }
+
+        .splash-screen.hidden {
+            transform: translateY(-100%);
+        }
+
+        .decorations {
+            text-align: center;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .decorations h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #c0c0c0, #ffffff, #c0c0c0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+            margin-bottom: 2rem;
+            letter-spacing: 4px;
+        }
+
+        .decorative-lines {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .line {
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #c0c0c0, transparent);
+        }
+
+        .ornament {
+            font-size: 3rem;
+            color: #c0c0c0;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        .geometric-pattern {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin: 4rem 0;
+            flex-wrap: wrap;
+        }
+
+        .geo-item {
+            width: 60px;
+            height: 60px;
+            border: 2px solid rgba(192, 192, 192, 0.3);
+            transform: rotate(45deg);
+            animation: rotate 10s linear infinite;
+        }
+
+        .geo-item.circle {
+            border-radius: 50%;
+            transform: none;
+            border: 2px solid rgba(192, 192, 192, 0.3);
+            box-shadow: 0 0 30px rgba(192, 192, 192, 0.2);
+        }
+
+        .geo-item.diamond {
+            transform: rotate(45deg);
+            background: rgba(192, 192, 192, 0.1);
+        }
+
+        .geo-item.triangle {
+            width: 0;
+            height: 0;
+            border-left: 30px solid transparent;
+            border-right: 30px solid transparent;
+            border-bottom: 52px solid rgba(192, 192, 192, 0.2);
+            background: none;
+            transform: none;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .enter-btn {
+            background: transparent;
+            color: #c0c0c0;
+            border: 2px solid #c0c0c0;
+            padding: 1.5rem 4rem;
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: 4px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+            margin-top: 3rem;
+            font-family: 'Playfair Display', serif;
+            text-transform: uppercase;
+            box-shadow: 0 0 20px rgba(192, 192, 192, 0.2);
+        }
+
+        .enter-btn:hover {
+            background: #c0c0c0;
+            color: #0a0a0f;
+            box-shadow: 0 0 50px rgba(192, 192, 192, 0.5);
+            border-color: #c0c0c0;
+        }
+
+        .enter-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .enter-btn:hover::before {
+            left: 100%;
+        }
+
+        /* Main Content - Dark Theme */
+        .main-content {
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease;
+        }
+
+        .main-content.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 4rem;
+            padding: 4rem;
+            background: rgba(10, 10, 15, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(192, 192, 192, 0.1);
+            border-radius: 4px;
+            position: relative;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 1px solid rgba(192, 192, 192, 0.1);
+            pointer-events: none;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            color: #c0c0c0;
+            text-shadow: 0 0 20px rgba(192, 192, 192, 0.3);
+            margin-bottom: 1rem;
+            letter-spacing: 4px;
+        }
+
+        header .subtitle {
+            font-size: 1.3rem;
+            color: #a0a0a0;
+            font-style: italic;
+            font-weight: 300;
+        }
+
+        header .by-fajar {
+            font-size: 1.5rem;
+            color: #c0c0c0;
+            margin-top: 1.5rem;
+            font-family: 'Playfair Display', serif;
+            border-top: 1px solid rgba(192, 192, 192, 0.2);
+            border-bottom: 1px solid rgba(192, 192, 192, 0.2);
+            padding: 1rem;
+            display: inline-block;
+        }
+
+        /* Grid 10 Pilihan */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .option-card {
+            background: rgba(20, 20, 30, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(192, 192, 192, 0.1);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+
+        .option-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(192, 192, 192, 0.05), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+
+        .option-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .option-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(192, 192, 192, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 30px rgba(192, 192, 192, 0.1);
+        }
+
+        .option-card.coming-soon::after {
+            content: 'COMING SOON';
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: rgba(192, 192, 192, 0.9);
+            color: #0a0a0f;
+            padding: 0.3rem 3rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            transform: rotate(45deg);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .option-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: #c0c0c0;
+            filter: drop-shadow(0 0 20px rgba(192, 192, 192, 0.3));
+        }
+
+        .option-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #c0c0c0;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .option-description {
+            color: #a0a0a0;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        .progress-ring {
+            width: 100%;
+            height: 2px;
+            background: rgba(192, 192, 192, 0.1);
+            margin-top: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-ring::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #c0c0c0, #ffffff);
+            transition: width 0.4s ease;
+        }
+
+        .option-card:hover .progress-ring::after {
+            width: 100%;
+        }
+
+        /* Floating Elements */
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .float-el {
+            position: absolute;
+            border: 1px solid rgba(192, 192, 192, 0.1);
+            animation: floatSlow 20s linear infinite;
+        }
+
+        .float-el.square {
+            width: 100px;
+            height: 100px;
+            top: 10%;
+            left: 5%;
+            transform: rotate(45deg);
+        }
+
+        .float-el.circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            bottom: 10%;
+            right: 5%;
+            border: 2px solid rgba(192, 192, 192, 0.05);
+        }
+
+        .float-el.line-h {
+            width: 200px;
+            height: 1px;
+            top: 30%;
+            right: 10%;
+            background: linear-gradient(90deg, transparent, rgba(192, 192, 192, 0.2), transparent);
+            border: none;
+        }
+
+        .float-el.line-v {
+            width: 1px;
+            height: 200px;
+            bottom: 20%;
+            left: 10%;
+            background: linear-gradient(180deg, transparent, rgba(192, 192, 192, 0.2), transparent);
+            border: none;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: #1a1a2e;
+            padding: 3rem;
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            border: 1px solid rgba(192, 192, 192, 0.2);
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+            animation: modalAppear 0.5s ease;
+        }
+
+        .modal-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #c0c0c0;
+            margin-bottom: 1rem;
+        }
+
+        .modal-content p {
+            color: #a0a0a0;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .modal-close {
+            background: transparent;
+            color: #c0c0c0;
+            border: 1px solid #c0c0c0;
+            padding: 1rem 2.5rem;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+        }
+
+        .modal-close:hover {
+            background: #c0c0c0;
+            color: #0a0a0f;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+            border-top: 1px solid rgba(192, 192, 192, 0.1);
+            margin-top: 4rem;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(10px, 10px) rotate(5deg); }
+            66% { transform: translate(-10px, -10px) rotate(-5deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes modalAppear {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .decorations h1 {
+                font-size: 2.5rem;
+            }
+            
+            .enter-btn {
+                padding: 1rem 2rem;
+                font-size: 1.2rem;
+            }
+            
+            header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .geometric-pattern {
+                gap: 1rem;
+            }
+            
+            .geo-item {
+                width: 40px;
+                height: 40px;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0a0a0f;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #444;
+        }
+
+        /* Selection Color */
+        ::selection {
+            background: rgba(192, 192, 192, 0.2);
+            color: #c0c0c0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Background Elements -->
+    <div class="floating-elements">
+        <div class="float-el square"></div>
+        <div class="float-el circle"></div>
+        <div class="float-el line-h"></div>
+        <div class="float-el line-v"></div>
+        <div class="float-el square" style="width: 60px; height: 60px; top: 70%; left: 20%;"></div>
+        <div class="float-el circle" style="width: 80px; height: 80px; top: 40%; right: 15%;"></div>
+    </div>
+
+    <!-- Splash Screen -->
+    <div class="splash-screen" id="splashScreen">
+        <div class="decorations">
+            <h1>AWALNYA ADA HIASAN</h1>
+            
+            <div class="decorative-lines">
+                <div class="line"></div>
+                <span class="ornament">✧</span>
+                <div class="line"></div>
+            </div>
+
+            <div class="geometric-pattern">
+                <div class="geo-item"></div>
+                <div class="geo-item circle"></div>
+                <div class="geo-item diamond"></div>
+                <div class="geo-item triangle"></div>
+                <div class="geo-item circle" style="width: 40px; height: 40px;"></div>
+                <div class="geo-item" style="width: 50px; height: 50px;"></div>
+            </div>
+
+            <div class="decorative-lines">
+                <div class="line"></div>
+                <span class="ornament">✦</span>
+                <div class="line"></div>
+            </div>
+
+            <button class="enter-btn" onclick="enterWebsite()">
+                BUKA WEBSITE BY FAJAR
+            </button>
+
+            <div style="margin-top: 2rem; color: #666; font-size: 0.9rem; letter-spacing: 2px;">
+                ✦ SCROLL TO ENTER ✦
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <header>
+            <h1>FAJAR'S DIMENSION</h1>
+            <p class="subtitle">"Where elegance meets darkness"</p>
+            <div class="decorative-lines" style="margin: 1rem 0;">
+                <div class="line" style="width: 50px;"></div>
+                <span class="ornament" style="font-size: 1.5rem;">✧</span>
+                <div class="line" style="width: 50px;"></div>
+            </div>
+            <p class="by-fajar">Created with ✦ by Fajar</p>
+        </header>
+
+        <!-- 10 Options -->
+        <h2 style="text-align: center; color: #c0c0c0; margin-bottom: 1rem; font-family: 'Playfair Display', serif; font-size: 2.5rem; letter-spacing: 2px;">
+            TEN CHOICES
+        </h2>
+        <p style="text-align: center; color: #666; margin-bottom: 3rem; letter-spacing: 1px;">
+            ✧ each path leads to mystery ✧
+        </p>
+
+        <div class="options-grid" id="optionsGrid"></div>
+
+        <!-- Info Section -->
+        <div style="background: rgba(20, 20, 30, 0.5); backdrop-filter: blur(10px); border: 1px solid rgba(192, 192, 192, 0.1); padding: 3rem; text-align: center; margin-top: 4rem;">
+            <h3 style="color: #c0c0c0; font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 1rem;">✦ IN PROGRESS ✦</h3>
+            <p style="color: #888; font-size: 1.1rem; margin-bottom: 2rem;">All ten choices are being crafted with precision</p>
+            
+            <!-- Progress Bar -->
+            <div style="max-width: 500px; margin: 0 auto;">
+                <div style="display: flex; justify-content: space-between; color: #666; margin-bottom: 0.5rem;">
+                    <span>Completion</span>
+                    <span>10%</span>
+                </div>
+                <div style="width: 100%; height: 2px; background: rgba(192, 192, 192, 0.1);">
+                    <div style="width: 10%; height: 100%; background: linear-gradient(90deg, #c0c0c0, #ffffff);"></div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2024 FAJAR • ALL RIGHTS RESERVED</p>
+            <p style="margin-top: 0.5rem; font-size: 0.8rem;">✦ dark elegance ✦</p>
+        </footer>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="comingSoonModal">
+        <div class="modal-content">
+            <h2>✦ COMING SOON ✦</h2>
+            <p>This realm is being prepared by Fajar</p>
+            <div style="width: 50px; height: 2px; background: #c0c0c0; margin: 1rem auto;"></div>
+            <p style="font-size: 0.9rem; color: #666;">patience reveals masterpiece</p>
+            <button class="modal-close" onclick="closeModal()">ACKNOWLEDGE</button>
+        </div>
+    </div>
+
+    <script>
+        // Data for 10 options
+        const menuOptions = [
+            { icon: "🎮", title: "GAMES", desc: "digital realm of Fajar" },
+            { icon: "🎵", title: "MUSIC", desc: "sounds of the void" },
+            { icon: "📸", title: "GALLERY", desc: "frozen moments" },
+            { icon: "✍️", title: "WRITINGS", desc: "words from darkness" },
+            { icon: "🎨", title: "ART", desc: "visual expressions" },
+            { icon: "🎥", title: "VIDEOS", desc: "moving shadows" },
+            { icon: "💭", title: "THOUGHTS", desc: "echoes of mind" },
+            { icon: "🌏", title: "JOURNEYS", desc: "paths traveled" },
+            { icon: "📚", title: "BOOKS", desc: "stories within" },
+            { icon: "🎯", title: "GOALS", desc: "targets achieved" }
+        ];
+
+        // Create options grid
+        function createOptionsGrid() {
+            const grid = document.getElementById('optionsGrid');
+            
+            menuOptions.forEach((option, index) => {
+                const card = document.createElement('div');
+                card.className = 'option-card coming-soon';
+                card.setAttribute('onclick', 'showComingSoon()');
+                card.style.animation = `fadeInUp 0.5s ease ${index * 0.1}s both`;
+                
+                card.innerHTML = `
+                    <div class="option-icon">${option.icon}</div>
+                    <h3 class="option-title">${option.title}</h3>
+                    <p class="option-description">${option.desc}</p>
+                    <div class="progress-ring"></div>
+                `;
+                
+                grid.appendChild(card);
+            });
+        }
+
+        // Enter website function
+        function enterWebsite() {
+            const splash = document.getElementById('splashScreen');
+            const main = document.getElementById('mainContent');
+            
+            splash.classList.add('hidden');
+            setTimeout(() => {
+                main.classList.add('visible');
+            }, 100);
+        }
+
+        // Show coming soon modal
+        function showComingSoon() {
+            const modal = document.getElementById('comingSoonModal');
+            modal.style.display = 'flex';
+        }
+
+        // Close modal
+        function closeModal() {
+            const modal = document.getElementById('comingSoonModal');
+            modal.style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('comingSoonModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            createOptionsGrid();
+        });
+
+        // Parallax effect for floating elements
+        document.addEventListener('mousemove', function(e) {
+            const floats = document.querySelectorAll('.float-el');
+            const mouseX = e.clientX / window.innerWidth;
+            const mouseY = e.clientY / window.innerHeight;
+            
+            floats.forEach((el, index) => {
+                const speed = (index + 1) * 20;
+                const x = (mouseX * speed) - (speed / 2);
+                const y = (mouseY * speed) - (speed / 2);
+                el.style.transform = `translate(${x}px, ${y}px) ${el.classList.contains('square') ? 'rotate(45deg)' : ''}`;
+            });
+        });
+    </script>
+</body>
+</html>
